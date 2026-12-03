@@ -1,0 +1,5 @@
+{"question": "這篇論文用了哪個 GPU？"}
+{"question": "訓練一次 Burgers 方程要花多少小時？"}
+{"question": "論文有沒有做 Navier-Stokes 方程的實驗？"}
+{"question": "KAN-PINN 有沒有部署到工廠產線？"}
+{"question": "論文用的深度學習框架是 TensorFlow 還是 JAX？"}

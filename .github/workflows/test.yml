@@ -1,0 +1,14 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      # CI 只需要切段、BM25 與評測的套件；論文 PDF 沒有上傳，用到論文的測試會自動跳過
+      - run: pip install pymupdf numpy rank-bm25 jieba openai pytest
+      - run: pytest -q

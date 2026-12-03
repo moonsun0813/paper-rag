@@ -1,0 +1,28 @@
+{"question": "這篇論文比較了幾種採樣策略？", "evidence": "比較十種採樣策略下的收斂表現"}
+{"question": "論文用了哪三個 PDE 基準問題？", "evidence": "在Helmholtz、Diffusion、Burgers 三個複雜度遞增的PDE"}
+{"question": "KAN 的可學習參數是什麼？", "evidence": "all learnable parameters (B-spline coefficients)"}
+{"question": "KAN 用什麼取代 MLP 的線性權重？", "evidence": "with learnable univariate B-spline functions"}
+{"question": "逐點重要性 G 是怎麼定義的？", "evidence": "we further define the pointwise importance as"}
+{"question": "加速收斂等價於最小化什麼？", "evidence": "證明加速收斂等價於最小化梯度估計量的變異數"}
+{"question": "為什麼要用殘差取代梯度來決定採樣密度？", "evidence": "計算上僅需一次前向傳播，大幅降低計算成 本"}
+{"question": "Proposition 1 的殘差上界是什麼？", "evidence": "Proposition 1 (Residual Upper Bound)"}
+{"question": "Assumption 1 假設了什麼？", "evidence": "(Uniform Bound on the Residual Gradient)"}
+{"question": "論文有沒有證明殘差與逐點重要性的下界？", "evidence": "derivation of this lower bound is left by this"}
+{"question": "哪篇文獻證明 loss 排序與梯度範數排序一致？", "evidence": "Katharopoulos et al. [7] theoretically show"}
+{"question": "Helmholtz 實驗每次迭代用多少個配置點？", "evidence": "tion point budget per iteration at N = 100"}
+{"question": "Helmholtz 方程的精確解是什麼？", "evidence": "exact solution of this problem is u∗(x) = sin(πx)"}
+{"question": "Helmholtz 實驗中 Method A 的誤差停在哪個量級？", "evidence": "error persistently stagnate at the 10−3 level"}
+{"question": "Helmholtz 實驗的收斂門檻 ε* 是多少？", "evidence": "marks the convergence threshold ε∗= 0.01"}
+{"question": "Diffusion 方程的精確解是什麼？", "evidence": "exact solution u(x, t) = sin(πx)e−t"}
+{"question": "Diffusion 方程中 Grid 採樣的最終誤差是多少？", "evidence": "Static strategies such as Grid (1.11 × 10−1)"}
+{"question": "Diffusion 方程中 RAD-1 的最終誤差是多少？", "evidence": "among the ten strategies at 6.36 × 10−3"}
+{"question": "為什麼 KAN 在 Diffusion 方程上輸給 MLP baseline？", "evidence": "globally linear superposition structure of MLP"}
+{"question": "Burgers 方程的黏滯係數 ν 設定為多少？", "evidence": "sets the viscosity coefficient to ν = 0.1/π"}
+{"question": "Burgers 方程的精確解怎麼求得？", "evidence": "obtained via the Cole-Hopf transformation"}
+{"question": "Burgers 方程中 RAD-1 比 RAD-2 好多少？", "evidence": "by a margin of about 1.5-fold"}
+{"question": "Burgers 方程中最好與最差的策略誤差各是多少？", "evidence": "from the worst-performing Grid (6.84 × 10−3)"}
+{"question": "RAD 採樣密度中的 c 代表什麼？", "evidence": "c ≥0 is the uniform background-noise coefficient"}
+{"question": "RAR-D 的 q(x) 在訓練後期會變平嗎？", "evidence": "without exhibiting a notable flattening trend"}
+{"question": "訓練後殘差峰值下降了幾倍？", "evidence": "peak decreases by roughly 15-fold to 50-fold"}
+{"question": "Which equation has the most concentrated residual distribution?", "evidence": "Burgers equation exhibits the most concen- trated"}
+{"question": "Which sampling strategies were reported from a single run?", "evidence": "Hammersley, and RAR-D currently reported"}
