@@ -37,10 +37,13 @@ def answer(question: str, chunks: list[dict], client=None) -> str:
     from openai import OpenAI
 
     client = client or OpenAI()  # 自動讀取環境變數 OPENAI_API_KEY（與 OPENAI_BASE_URL）
-    resp = client.chat.completions.create(
-        model=get_model(),
-        temperature=0,
-        messages=[{"role": "system", "content": SYSTEM},
-                  {"role": "user", "content": build_prompt(question, chunks)}],
-    )
+    params = {
+        "model": get_model(),
+        "messages": [{"role": "system", "content": SYSTEM},
+                     {"role": "user", "content": build_prompt(question, chunks)}],
+    }
+    # 有些模型不接受 temperature，所以只在有設定環境變數時才傳
+    if (t := os.environ.get("LLM_TEMPERATURE")) is not None:
+        params["temperature"] = float(t)
+    resp = client.chat.completions.create(**params)
     return resp.choices[0].message.content
