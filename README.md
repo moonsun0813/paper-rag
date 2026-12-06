@@ -51,15 +51,13 @@ evidence 長度都控制在 overlap + 1 = 51 字以內：切段步長 s = size �
 
 ## 執行
 
-```bash
 pip install -r requirements.txt
 # 把論文放到 data/thesis.pdf
-set OPENAI_API_KEY=...      # macOS / Linux 用 export
-set LLM_MODEL=...           # 填入你選定的模型名稱
+# 先在 Claude Console 複製 API 金鑰，再執行：
+.\set_env.ps1
 python ask.py               # 第一次會下載向量化模型並建立索引
 python -m eval.run_eval     # 檢索評測，不呼叫 LLM
 pytest -q
-```
 
 ## 限制
 
