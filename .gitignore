@@ -4,3 +4,7 @@ index/
 __pycache__/
 .pytest_cache/
 .env
+# 個人錯誤筆記，不上傳
+docs/troublesnote.md
+# 測試用程式碼
+diagnose.py
