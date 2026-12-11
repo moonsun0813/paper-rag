@@ -58,3 +58,22 @@ def test_hybrid_not_worse_than_bm25():
         pytest.skip(f"向量化模型無法載入：{e}")
     qs = load_questions()
     assert evaluate(r, qs, "hybrid")["R@3"] >= evaluate(r, qs, "bm25")["R@3"]
+
+
+def test_translate_all_only_translates_missing(tmp_path):
+    from eval.run_eval import translate_all, load_translations
+    path = tmp_path / "tr.json"
+    path.write_text('{"舊題": "old"}', encoding="utf-8")
+    calls = []
+
+    def fake(q):
+        calls.append(q)
+        return f"EN:{q}"
+
+    qs = [{"question": "舊題"}, {"question": "新題"}]
+    tr = translate_all(qs, fake, path)
+    assert calls == ["新題"]                                   # 已翻過的不再呼叫 LLM
+    assert tr == {"舊題": "old", "新題": "EN:新題"}
+    assert load_translations(path) == tr                       # 有存檔
+    translate_all(qs, fake, path)
+    assert calls == ["新題"]                                   # 第二次完全不呼叫

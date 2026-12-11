@@ -49,3 +49,30 @@ def test_retriever_methods_agree_on_obvious_query():
 def test_tokenize_normalizes_subscripts_and_fullwidth():
     assert "d2" in tokenize("子群大小為 2 時 d₂ = 1.128")
     assert "s059" in tokenize("ｓ０５９")
+
+
+def _stub_retriever():
+    chunks = [{"id": i, "text": t} for i, t in enumerate(
+        ["配置點 數量", "collocation points per iteration", "aaaa", "bbbb"])]
+    model = StubModel()
+    return Retriever(chunks, model.encode([c["text"] for c in chunks]), model)
+
+
+def test_search_multi_single_query_equals_search():
+    r = _stub_retriever()
+    for method in ["vector", "bm25", "hybrid"]:
+        assert r.search_multi(["collocation points"], 3, method) == \
+            r.search("collocation points", 3, method)
+
+
+def test_search_multi_finds_what_either_query_finds():
+    r = _stub_retriever()
+    # 中文句只對得到第 0 段、英文句只對得到第 1 段；合併後兩段都要在前 2 名
+    top = r.search_multi(["配置點", "collocation points"], 2, "bm25")
+    assert set(top) == {0, 1}
+
+
+def test_search_multi_ignores_duplicates_and_empty():
+    r = _stub_retriever()
+    assert r.search_multi(["collocation", "collocation", ""], 3, "bm25") == \
+        r.search("collocation", 3, "bm25")

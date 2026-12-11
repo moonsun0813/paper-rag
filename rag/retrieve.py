@@ -99,3 +99,21 @@ class Retriever:
 
     def top_chunks(self, question: str, k: int = 3, method: str = "hybrid") -> list[dict]:
         return [self.chunks[i] for i in self.search(question, k, method)]
+
+    def search_multi(self, queries: list[str], k: int = 3, method: str = "hybrid",
+                     pool: int = 20) -> list[int]:
+        """同一個問題的多種說法（例如中文原句＋英文翻譯）各自檢索，再用 RRF 合併。
+
+        hybrid 時，每一種說法都會產生「向量」和「BM25」兩個排名，全部一起合併。
+        只給一種說法時，結果和 search() 相同。
+        """
+        queries = list(dict.fromkeys(q for q in queries if q))   # 去掉空字串與重複
+        if len(queries) == 1:
+            return self.search(queries[0], k, method)
+        methods = ["vector", "bm25"] if method == "hybrid" else [method]
+        rankings = [self.search(q, pool, m) for q in queries for m in methods]
+        return rrf(rankings)[:k]
+
+    def top_chunks_multi(self, queries: list[str], k: int = 3,
+                         method: str = "hybrid") -> list[dict]:
+        return [self.chunks[i] for i in self.search_multi(queries, k, method)]
